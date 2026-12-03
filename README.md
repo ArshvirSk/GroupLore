@@ -1,8 +1,24 @@
+<!-- Banner: add docs/banner.png here -->
+
 # GroupLore 🎲
 
 > **Real-time multiplayer party games, personalized for your friend group.**
 
 Inside jokes, embarrassing habits, iconic moments — turned into multiplayer chaos.
+
+---
+
+## Screenshots
+
+| Landing page | Game library |
+| --- | --- |
+| ![Landing page](docs/screenshots/01-landing.png) | ![Game library](docs/screenshots/04-library.png) |
+
+| Sign in |
+| --- |
+| ![Sign in](docs/screenshots/02-signin.png) |
+
+Captured from a local dev server. In-room lobby, game and TV-mode screens need two signed-in players (or a guest session joining a live room), so they are not shown here.
 
 ---
 
@@ -34,7 +50,7 @@ GroupLore/
 
 ## Games
 
-All **61 games** below are playable through the server-authoritative engine. Player counts range from 2 to 12; see the table for each game's requirement. Games use their static prompt banks by default. When a group opts in and its owner approves a generated lore pack, lore-enabled deployments can use those approved prompts for **Most Likely To**, with the static bank as a fallback.
+All **65 games** below are playable through the server-authoritative engine. Player counts range from 2 to 12; see the table for each game's requirement. Games use their static prompt banks by default. When a group opts in and its owner approves a generated lore pack, lore-enabled deployments can use those approved prompts for **Most Likely To**, with the static bank as a fallback.
 
 There is **no single-player or bot mode** yet. **Solo** below means individual scoring, not one human: every game currently needs at least two real players.
 
@@ -73,6 +89,10 @@ There is **no single-player or bot mode** yet. **Solo** below means individual s
 | 🐝 **Hive Mind** | 3–12 | Group consensus | **Classic** — five prompts, twenty seconds to agree; **Speed** — ten seconds |
 | 🎭 **Odd One Out** | 4–12 | Social deduction | **Classic** — one related prompt to find through discussion and voting; **Blind** — straight to the vote |
 | 🎩 **Bluff** | 3–12 | Social deduction | **Classic** — write a fake, then spot the real answer; **Quick** — three faster rounds |
+| 🔍 **Lie Detector** | 2–8 | Social deduction | **Classic** — write a lie, then find the truth; house lies keep a duo at three options; **Quick** — three faster rounds |
+| ⭕ **Grid Duel** | 2 | Head-to-head | **Connect 4** — drop discs, best of three; **Ultimate** — nine boards, your move picks the next one |
+| 🚢 **Hidden Grid** | 2–4 | Head-to-head / 2v2 | **Classic** — 10×10, five ships, one shot at a time; **Blitz** — 8×8, four ships, faster clock |
+| 🤝 **Codenames: Duet** | 2 | Co-op | **Standard** — find nine words with nine tokens, both keys in play; **Tight** — the same board with seven tokens |
 | 🌶️ **Hot Takes** | 3–12 | Solo FFA | **Classic** — six takes, twelve seconds to pick a side; **Slow Burn** — twenty seconds |
 | 🔥 **Roast Battle** | 3–12 | Solo FFA | **Classic** — three rounds of anonymous head-to-head answers; **Quick** — two faster rounds |
 | 🔤 **Acronym Wars** | 3–12 | Solo FFA | **Classic** — five rounds, 40 seconds to expand the letters; **Speed** — 20 seconds |
