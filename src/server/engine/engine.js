@@ -980,6 +980,16 @@ export class GameEngine {
         this.resetToLobby(room);
         break;
       }
+      case "rematch": {
+        this.hostOnly(room, player);
+        this.inPhase(room, "results", "The game is not finished yet");
+        this.clearForNewRound(room);
+        // Show the lobby first so a failed start (someone dropped) leaves every
+        // client somewhere they can retry instead of on a stale scoreboard.
+        this.broadcast(room);
+        this.start(room);
+        return;
+      }
       case "kick": {
         this.hostOnly(room, player);
         this.inPhase(room, "lobby", "Players cannot be kicked mid-game");
@@ -1279,7 +1289,7 @@ export class GameEngine {
     }
   }
 
-  resetToLobby(room) {
+  clearForNewRound(room) {
     if (room.timer) clearTimeout(room.timer);
     room.timer = null;
     if (room.restoreTimer) clearTimeout(room.restoreTimer);
@@ -1297,6 +1307,10 @@ export class GameEngine {
     for (const player of room.players.values()) {
       player.isReady = false;
     }
+  }
+
+  resetToLobby(room) {
+    this.clearForNewRound(room);
     this.broadcast(room);
     this.persistSnapshot(room, "lobby");
 
