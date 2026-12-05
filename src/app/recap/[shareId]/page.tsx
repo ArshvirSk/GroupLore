@@ -110,9 +110,11 @@ export default function RecapPage() {
                 {recap.winner_name || "No winner"}
               </h1>
               <p className="mt-3 text-base font-semibold text-ink/70">
-                {recap.winner_names && recap.winner_names.length > 1
-                  ? "Shared the win"
-                  : "Took the crown"}
+                {!recap.winner_name
+                  ? "Nobody claimed the crown"
+                  : recap.winner_names && recap.winner_names.length > 1
+                    ? "Shared the win"
+                    : "Took the crown"}
               </p>
             </div>
 

@@ -34,11 +34,24 @@ export function buildRecap({ room, gameId, mode, ranking, reason }) {
   const winnerName = winnerNames.length ? winnerNames.join(" & ") : "Nobody";
   const highlights = [];
 
+  const state = room?.state || {};
+  const everyone = ranking.map((entry) => entry.name).join(" & ") || "Everyone";
+  const lossText =
+    state.won === false
+      ? state.reason === "assassin"
+        ? "revealed an assassin word and lost"
+        : state.reason === "out_of_tokens"
+          ? "ran out of tokens and lost"
+          : "lost the round"
+      : null;
+
   if (ranking[0]) {
     highlights.push(
       winnerNames.length
         ? `${winnerName} won with ${ranking[0].score} points`
-        : "Everyone finished level — no winner this time",
+        : lossText
+          ? `${everyone} ${lossText}`
+          : "Everyone finished level — no winner this time",
     );
   }
 
