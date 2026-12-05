@@ -134,6 +134,13 @@ export function createSupabasePersistence({
         "session finish",
       );
 
+      await writeWithRetry(
+        "lobbies",
+        room.lobbyId,
+        { status: "open", closed_at: null },
+        "lobby reopen",
+      );
+
       const winners = ranking.filter(
         (entry) => entry.score === ranking[0]?.score && entry.score > 0,
       );
