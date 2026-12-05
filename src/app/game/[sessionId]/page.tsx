@@ -96,7 +96,7 @@ import { useWakeLock } from "@/hooks/useWakeLock";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useParams, useRouter } from "next/navigation";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export default function GamePage() {
   const { sessionId } = useParams<{ sessionId: string }>();
@@ -104,6 +104,7 @@ export default function GamePage() {
   const reduced = useReducedMotion();
   const { isSignedIn, isGuest } = useAuth();
   const autoStartRef = useRef(false);
+  const [leaveConfirm, setLeaveConfirm] = useState(false);
   const { room, status, error, kicked, act, send, leave, clearError } =
     useRoom(sessionId);
   useWakeLock(Boolean(room && room.phase === "playing" && !kicked));
@@ -151,12 +152,16 @@ export default function GamePage() {
   }, [error, clearError, status, room]);
 
   const exit = () => {
-    if (
-      room?.phase === "playing" &&
-      !window.confirm("Leave the game? Your seat will be given up.")
-    ) {
+    if (room?.phase === "playing") {
+      setLeaveConfirm(true);
       return;
     }
+    leave();
+    router.push(exitPath);
+  };
+
+  const leaveNow = () => {
+    setLeaveConfirm(false);
     leave();
     router.push(exitPath);
   };
@@ -272,6 +277,42 @@ export default function GamePage() {
           </motion.div>
         )}
       </AnimatePresence>
+
+      {leaveConfirm ? (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="leave-game-title"
+          className="fixed inset-0 z-[60] flex items-center justify-center bg-ink/40 p-4"
+        >
+          <div className="party-card w-full max-w-sm p-6 text-center">
+            <Icon name="close" className="mx-auto h-8 w-8" />
+            <p
+              id="leave-game-title"
+              className="mt-3 font-display text-xl font-semibold text-ink"
+            >
+              Leave the game?
+            </p>
+            <p className="mt-1 text-sm font-semibold text-ink-soft">
+              Your seat will be given up.
+            </p>
+            <div className="mt-5 flex gap-3">
+              <button
+                onClick={() => setLeaveConfirm(false)}
+                className="min-h-11 flex-1 rounded-full border border-border bg-surface px-4 font-display text-sm font-semibold text-ink"
+              >
+                Stay
+              </button>
+              <button
+                onClick={leaveNow}
+                className="min-h-11 flex-1 rounded-full bg-coral px-4 font-display text-sm font-semibold text-white"
+              >
+                Leave
+              </button>
+            </div>
+          </div>
+        </div>
+      ) : null}
 
       {room.you?.muted ? (
         <div
@@ -741,12 +782,20 @@ export default function GamePage() {
           {isGuest && <GuestUpgradePrompt />}
 
           {room.you?.isHost ? (
-            <button
-              onClick={() => act("restart")}
-              className="min-h-14 w-full rounded-2xl bg-grape px-6 font-display text-base font-semibold text-white shadow-pop transition hover:bg-[#7C4DEB]"
-            >
-              Back to lobby →
-            </button>
+            <div className="space-y-3">
+              <button
+                onClick={() => act("rematch")}
+                className="min-h-14 w-full rounded-2xl bg-grape px-6 font-display text-base font-semibold text-white shadow-pop transition hover:bg-[#7C4DEB]"
+              >
+                Play again →
+              </button>
+              <button
+                onClick={() => act("restart")}
+                className="min-h-12 w-full rounded-2xl border border-border bg-surface px-6 font-display text-sm font-semibold text-ink"
+              >
+                Back to lobby
+              </button>
+            </div>
           ) : (
             <p className="text-center text-sm font-semibold text-ink-soft">
               Waiting for the host to start another game…
