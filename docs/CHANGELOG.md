@@ -2,6 +2,85 @@
 
 All phase work is recorded here with what was verified and what was deferred.
 
+## Codenames: Duet (2-player first)
+
+### Shipped
+
+- **Codenames: Duet** (`codenames-duet`): a co-op two-player board. Each player has a private key with its own nine agents, three of them shared, so the pair must find fifteen words. Only the clue giver sees a key. Clue → guess → short result → role swap, with one shared turn pool (9 standard, 7 tight).
+- **Secrecy:** `viewFor` returns a key only to the clue giver and `null` to the guesser, and `publicFor`/the TV carry no key, targets or assassins. Leak tests assert all three.
+- **Score:** a win pays 300 each; a loss pays 40 per agent found each. An assassin on the clue giver's key, or an empty token pool, ends the round; an assassin that only exists on the guesser's key is an innocent word for that turn.
+- **Screens:** a dedicated player screen with key hints for the clue giver, a tap-to-guess board that allows repeated safe guesses, and a pass button, plus a TV board with revealed words and the token count.
+- **Database migration:** `supabase/migrations/supabase-migration-codenames-duet-game.sql` adds the id to the `game_sessions.game_type` CHECK; `supabase/schema.sql` is updated for fresh installs.
+
+### Verified
+
+- `npm run test:server` — the existing suites plus Codenames: Duet's clue validation, two-key secrecy, turn swap, token costs, assassin loss, win and leave handling.
+- `npx tsc --noEmit` and `npm run lint`.
+- A two-client round on the local server (two accounts, the realtime stream and action API): clue → nine agents → pass → role swap → fifteen agents found, 300 each.
+- A browser round with a guest seat caught two wiring bugs: the new game ids were missing from the game page's supported list (so it also showed "This game is not available yet"), and the phase timer stayed at zero because `TimerBar` kept its first deadline.
+
+### Not verified / deferred
+
+- No live two-client playthrough of the new screen yet.
+- The hosted migration has not been applied.
+
+## Hidden Grid (2-player first)
+
+### Shipped
+
+- **Hidden Grid** (`hidden-grid`): Battleship for a duel or 2v2. Each side places a fleet (tap-to-place, random, or auto at the deadline), then trades shots until one fleet is gone. Teammates share a fleet and alternate shots.
+- **Hidden information is server-side.** `viewFor` returns your own ships plus only the cells the enemy has fired at; `publicFor` returns counts, team names and recently fired cells, never a ship position. Leak tests assert both.
+- **Score:** winning side 300 each, losing side 50 per enemy ship sunk. A side that loses all its players forfeits to the other side.
+- **Screens:** a dedicated player screen with placement and two battle grids, plus a TV block with fleet status and recent shots.
+- **Database migration:** `supabase/migrations/supabase-migration-hidden-grid-game.sql` adds the id to the `game_sessions.game_type` CHECK; `supabase/schema.sql` is updated for fresh installs.
+
+### Verified
+
+- `npm run test:server` — the existing suites plus Hidden Grid's placement validation, shot resolution, 2v2 rotation, timeout auto-place, leave handling and leak tests.
+- `npx tsc --noEmit` and `npm run lint`.
+
+### Not verified / deferred
+
+- No live two-client playthrough of the new screen yet.
+- The hosted migration has not been applied.
+
+## Grid Duel (2-player first)
+
+### Shipped
+
+- **Grid Duel** (`grid-duel`): a two-player board duel in two modes. **Connect 4** is a 7×6 drop board, best of three, with rounds alternating who moves first; **Ultimate** is tic-tac-toe across nine boards, where the square you play decides which board your opponent must play in.
+- **No random moves on a timeout.** A turn expiry passes the turn; three timeouts by one player forfeits the duel. A departure hands the match to the survivor.
+- **Screens:** a dedicated player screen renders both boards and only accepts taps on your turn; the TV shows the board, round standing and whose move it is.
+- **Database migration:** `supabase/migrations/supabase-migration-grid-duel-game.sql` adds the id to the `game_sessions.game_type` CHECK; `supabase/schema.sql` is updated for fresh installs.
+
+### Verified
+
+- `npm run test:server` — the existing suites plus Grid Duel's turn order, win detection, forced boards, draw, timeout forfeit and leave handling.
+- `npx tsc --noEmit` and `npm run lint`.
+
+### Not verified / deferred
+
+- No live two-client playthrough of the new screen yet.
+- The hosted migration has not been applied.
+
+## Lie Detector (2-player first)
+
+### Shipped
+
+- **Lie Detector** (`lie-detector`): everyone writes a lie for an obscure question, then votes for the real answer. Two-player rounds are topped up with **house lies** sampled from the same bank, so a duo always chooses between at least three options instead of a coin flip. Real-answer voters score 2, lie authors score 1 per vote fooled, and an exact real answer scores 1.
+- **Screens:** the player screen is a thin variant of the shared Bluff renderer with Lie Detector copy and a "house lie" badge at the reveal; the TV reuses the Bluff block.
+- **Database migration:** `supabase/migrations/supabase-migration-lie-detector-game.sql` adds the id to the `game_sessions.game_type` CHECK; `supabase/schema.sql` is updated for fresh installs.
+
+### Verified
+
+- `npm run test:server` — the existing suites plus Lie Detector's house-lie floor, scoring, secrecy and leave handling.
+- `npx tsc --noEmit` and `npm run lint`.
+
+### Not verified / deferred
+
+- No live two-client playthrough of the new screen yet.
+- The hosted migration has not been applied.
+
 ## Lobby context and room entry
 
 ### Shipped

@@ -38,7 +38,10 @@ export default function TeamAssignment({
               {game?.name || "Team game"}
             </h2>
             <p className="mt-1 text-sm font-medium text-muted">
-              Every team needs {meta?.minPerTeam || 2} players and sizes can differ by at most one.
+              Every team needs {meta?.minPerTeam || 2} player{
+                (meta?.minPerTeam || 2) === 1 ? "" : "s"
+              }{" "}
+              and sizes can differ by at most one.
             </p>
           </div>
         </div>

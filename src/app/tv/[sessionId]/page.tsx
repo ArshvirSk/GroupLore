@@ -47,6 +47,27 @@ type TvGame = {
   answer?: string | null;
   question?: string;
   groups?: { id: string; answer: string; names: string[]; points: number }[];
+  mode?: string;
+  turnName?: string;
+  grid?: (string | null)[] | (string | null)[][];
+  meta?: (string | null)[] | null;
+  wins?: { playerId: string; name: string; wins: number }[];
+  size?: number;
+  shots?: number;
+  recent?: { cell: number; hit: boolean; side: number }[];
+  sides?: {
+    id: string;
+    name: string;
+    color: string;
+    ready: boolean;
+    shipsRemaining: number;
+  }[];
+  found?: number;
+  targetCount?: number;
+  tokens?: number;
+  guessesLeft?: number;
+  clue?: { word: string; number: number } | null;
+  board?: { index: number; word: string; revealed: boolean; color: string | null }[];
   reveal?: TvReveal | null;
 };
 
@@ -275,6 +296,145 @@ export default function TvPage() {
               </div>
             )}
 
+            {room.phase === "playing" && room.gameId === "hidden-grid" && (
+              <div className="party-card p-6">
+                <div className="flex items-center justify-between">
+                  <PhaseLabel game={game} />
+                  <p className="text-sm font-bold text-ink-soft">
+                    {game?.turnName ? `${game.turnName} to fire` : "In progress"}
+                  </p>
+                </div>
+                <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                  {(game?.sides || []).map((side) => (
+                    <div
+                      key={side.id}
+                      className="rounded-2xl bg-cream p-4"
+                      style={{ boxShadow: `inset 4px 0 0 ${side.color}` }}
+                    >
+                      <p className="font-display text-xl font-semibold text-ink">
+                        {side.name}
+                      </p>
+                      <p className="mt-1 text-sm font-bold text-ink-soft">
+                        {side.shipsRemaining} ship
+                        {side.shipsRemaining === 1 ? "" : "s"} afloat
+                      </p>
+                      <p className="mt-1 text-xs font-semibold text-ink-soft">
+                        {side.ready ? "Fleet ready" : "Placing fleet"}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+                {(game?.recent || []).length > 0 && (
+                  <div className="mt-4 flex flex-wrap justify-center gap-2 text-xs font-bold text-ink-soft">
+                    {(game?.recent || []).map((shot) => (
+                      <span
+                        key={`${shot.side}-${shot.cell}`}
+                        className="rounded-full bg-cream px-3 py-1"
+                      >
+                        {shot.hit ? "Hit" : "Miss"} ·{" "}
+                        {String.fromCharCode(65 + (shot.cell % (game?.size || 10)))}
+                        {Math.floor(shot.cell / (game?.size || 10)) + 1}
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+
+            {room.phase === "playing" && room.gameId === "grid-duel" && (
+              <div className="party-card p-6">
+                <div className="flex items-center justify-between">
+                  <PhaseLabel game={game} />
+                  <p className="text-sm font-bold text-ink-soft">
+                    Round {game?.round || 1} of {game?.rounds || 1}
+                  </p>
+                </div>
+                <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
+                  {(game?.wins || []).map((entry) => (
+                    <span
+                      key={entry.playerId}
+                      className="rounded-full bg-cream px-4 py-1 font-display text-lg font-semibold text-ink"
+                    >
+                      {entry.name} · {entry.wins}
+                    </span>
+                  ))}
+                </div>
+                {Array.isArray(game?.grid) && game?.mode === "connect4" && (
+                  <div className="mx-auto mt-5 grid max-w-2xl grid-cols-7 gap-2">
+                    {(game.grid as (string | null)[]).map((mark, index) => (
+                      <span
+                        key={index}
+                        className={`aspect-square rounded-full ${mark ? "" : "bg-cream"}`}
+                        style={
+                          mark
+                            ? { background: mark === "X" ? "#00B8D9" : "#FF5C8A" }
+                            : undefined
+                        }
+                      />
+                    ))}
+                  </div>
+                )}
+                {game?.mode === "ultimate" && Array.isArray(game?.meta) && (
+                  <div className="mx-auto mt-5 grid max-w-md grid-cols-3 gap-2">
+                    {(game.meta as (string | null)[]).map((mark, index) => (
+                      <span
+                        key={index}
+                        className="flex aspect-square items-center justify-center rounded-xl bg-cream font-display text-2xl font-bold"
+                        style={
+                          mark && mark !== "draw"
+                            ? { color: mark === "X" ? "#00B8D9" : "#FF5C8A" }
+                            : undefined
+                        }
+                      >
+                        {mark === "draw" ? "–" : mark === "X" ? "✕" : mark === "O" ? "◯" : ""}
+                      </span>
+                    ))}
+                  </div>
+                )}
+                <p className="mt-4 text-center text-sm font-bold text-ink-soft">
+                  {game?.turnName ? `${game.turnName} to move` : "In progress"}
+                </p>
+              </div>
+            )}
+
+            {room.phase === "playing" && room.gameId === "codenames-duet" && (
+              <div className="party-card p-6">
+                <div className="flex items-center justify-between">
+                  <PhaseLabel game={game} />
+                  <p className="text-sm font-bold text-ink-soft">
+                    {game?.found || 0}/{game?.targetCount || 9} found · {game?.tokens || 0} tokens
+                  </p>
+                </div>
+                <div className="mt-4 flex flex-wrap items-center justify-center gap-2 text-xs font-bold text-ink-soft">
+                  <span className="rounded-full bg-cream px-3 py-1">
+                    {game?.clue
+                      ? `Clue: ${game.clue.word} · ${game.clue.number}`
+                      : game?.turnName
+                        ? `${game.turnName} is thinking`
+                        : "In progress"}
+                  </span>
+                </div>
+                <div className="mx-auto mt-4 grid max-w-3xl grid-cols-5 gap-2">
+                  {(game?.board || []).map((card) => (
+                    <span
+                      key={card.index}
+                      className={`flex min-h-12 items-center justify-center rounded-xl px-1 text-center text-[10px] font-bold uppercase leading-tight ${
+                        card.revealed
+                          ? card.color === "target"
+                            ? "bg-mint text-ink"
+                            : card.color === "assassin"
+                              ? "bg-ink text-cream"
+                              : "bg-cream text-ink-soft"
+                          : "bg-white text-ink"
+                      }`}
+                    >
+                      {card.word}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
+
             {room.phase === "playing" &&
               room.gameId === "overrated-underrated" && (
                 <>
@@ -315,7 +475,7 @@ export default function TvPage() {
               )}
 
             {room.phase === "playing" &&
-              ["hive-mind", "odd-one-out", "bluff", "hot-takes"].includes(
+              ["hive-mind", "odd-one-out", "bluff", "lie-detector", "hot-takes"].includes(
                 room.gameId || "",
               ) && (
                 <div className="party-card p-8 text-center">

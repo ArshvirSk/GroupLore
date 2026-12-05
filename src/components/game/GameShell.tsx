@@ -75,7 +75,7 @@ export default function GameShell({
           </div>
           {endsAt && typeof serverNow === "number" ? (
             <div className="mt-3">
-              <TimerBar endsAt={endsAt} serverNow={serverNow} />
+              <TimerBar key={endsAt} endsAt={endsAt} serverNow={serverNow} />
             </div>
           ) : null}
         </header>

@@ -7,10 +7,12 @@ const BANKS = {
   "avoid-the-answer": () => require("../data/prompts/avoidTheAnswer.json"),
   "blind-sketch": () => require("../data/prompts/blindSketch.json"),
   bluff: () => require("../data/prompts/bluff.json"),
+  "lie-detector": () => require("../data/prompts/bluff.json"),
   "buzzer-trivia": () => require("../data/prompts/buzzerTrivia.json"),
   "caption-this": () => require("../data/prompts/captionThis.json"),
   "category-rush": () => require("../data/prompts/categoryRush.json"),
   codenames: () => require("../data/prompts/codenames.json"),
+  "codenames-duet": () => require("../data/prompts/codenames.json"),
   connections: () => require("../data/prompts/connections.json"),
   "fact-or-fiction": () => require("../data/prompts/factOrFiction.json"),
   "fill-the-blank": () => require("../data/prompts/fillTheBlank.json").prompts,
@@ -50,6 +52,9 @@ const BANKS = {
   "draw-guess": () => require("../data/prompts/blindSketch.json"),
   "draw-telephone": () => require("../data/prompts/blindSketch.json"),
   "bad-artist": () => require("../data/prompts/badArtist.json"),
+  undercover: () => require("../data/prompts/undercover.json"),
+  "impostor-artist": () => require("../data/prompts/impostorArtist.json"),
+  "impostor-dance": () => require("../data/prompts/danceMoves.json"),
 };
 
 // A bank is playable when it can fill one round without repeating an item.

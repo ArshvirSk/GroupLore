@@ -8,10 +8,38 @@ import type { RoomView } from "@/stores/roomStore";
 import { motion, useReducedMotion } from "framer-motion";
 
 type BluffChoice = { id: string; text: string };
+
+const COPY = {
+  bluff: {
+    writeKicker: "Write a bluff",
+    writeHelp:
+      "Make it sound convincing. The real answer is hidden among the fakes.",
+    placeholder: "Your fake answer…",
+    submit: "Submit bluff",
+    countLabel: "bluffs in",
+    voteKicker: "Which one is real?",
+    voteHelp: "Pick the real answer",
+    locked: "Vote locked. Let's see who got fooled…",
+    house: "house answer",
+  },
+  "lie-detector": {
+    writeKicker: "Write a lie",
+    writeHelp:
+      "Sell it. Even a two-player round gives you three options — the house adds a decoy.",
+    placeholder: "Your convincing lie…",
+    submit: "Submit lie",
+    countLabel: "lies in",
+    voteKicker: "Spot the truth",
+    voteHelp: "Pick the real answer",
+    locked: "Vote locked. Time for the reveal…",
+    house: "house lie",
+  },
+} as const;
 type RevealChoice = {
   id: string;
   text: string;
   isReal: boolean;
+  isHouse?: boolean;
   authors: { playerId: string; name: string }[];
   votes: number;
   voters: { playerId: string; name: string }[];
@@ -43,35 +71,38 @@ export type BluffView = {
 export default function BluffGame({
   view,
   send,
+  variant = "bluff",
 }: {
   room: RoomView;
   view: BluffView;
   send: (type: string, data?: Record<string, unknown>) => void;
+  variant?: keyof typeof COPY;
 }) {
   const reduced = useReducedMotion();
+  const copy = COPY[variant];
 
   if (view.phase === "write") {
     return (
       <div className="space-y-4">
-        <PromptCard kicker="Write a bluff" icon="mask">
+        <PromptCard kicker={copy.writeKicker} icon="mask">
           {view.question}
         </PromptCard>
 
         <div className="party-card p-5">
           <p className="mb-3 text-xs font-bold uppercase tracking-wide text-ink-soft">
-            Make it sound convincing. The real answer is hidden among the fakes.
+            {copy.writeHelp}
           </p>
           <AnswerInput
             autoFocus
             maxLength={120}
-            placeholder="Your fake answer…"
-            submitLabel="Submit bluff"
+            placeholder={copy.placeholder}
+            submitLabel={copy.submit}
             disabled={view.youSubmitted}
             onSubmit={(value) => send("bluff", { value })}
           />
           <div className="mt-3 flex justify-between text-xs font-bold text-ink-soft">
             <span>
-              {view.submitted}/{view.total} bluffs in
+              {view.submitted}/{view.total} {copy.countLabel}
             </span>
             <span>{Math.ceil((view.writeMs || 0) / 1000)}s</span>
           </div>
@@ -83,12 +114,12 @@ export default function BluffGame({
   if (view.phase === "vote") {
     return (
       <div className="space-y-4">
-        <PromptCard kicker="Which one is real?" icon="search" compact>
+        <PromptCard kicker={copy.voteKicker} icon="search" compact>
           {view.question}
         </PromptCard>
 
         <div className="flex items-center justify-between px-1 text-xs font-bold uppercase tracking-wide text-ink-soft">
-          <span>Pick the real answer</span>
+          <span>{copy.voteHelp}</span>
           <span>
             {view.submitted}/{view.total} voted
           </span>
@@ -126,7 +157,7 @@ export default function BluffGame({
 
         {view.myVote && (
           <p className="text-center text-sm font-bold text-ink-soft">
-            Vote locked. Let&apos;s see who got fooled…
+            {copy.locked}
           </p>
         )}
       </div>
@@ -169,7 +200,9 @@ export default function BluffGame({
               <span className="shrink-0 rounded-full bg-ink/5 px-2 py-1 text-[10px] font-bold uppercase tracking-wide text-ink-soft">
                 {choice.isReal
                   ? "real"
-                  : choice.authors.map((author) => author.name).join(", ")}
+                  : choice.isHouse
+                    ? copy.house
+                    : choice.authors.map((author) => author.name).join(", ")}
               </span>
             </div>
             <p className="mt-1 text-xs font-semibold text-ink-soft">

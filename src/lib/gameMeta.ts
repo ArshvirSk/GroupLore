@@ -39,6 +39,10 @@ const DATA: Record<
   "hive-mind": { name: "Hive Mind", icon: "brain", category: "Write", description: "Match answers with the group without coordinating." },
   "odd-one-out": { name: "Odd One Out", icon: "search", category: "Strategy", description: "Spot the answer that does not belong." },
   bluff: { name: "Bluff", icon: "mask", category: "Write", description: "Invent a convincing lie and fool the table." },
+  "lie-detector": { name: "Lie Detector", icon: "search", category: "Social", description: "Write a lie that sounds truer than the truth." },
+  "grid-duel": { name: "Grid Duel", icon: "grid", category: "Strategy", description: "Connect 4 or Ultimate Tic-Tac-Toe, one on one." },
+  "hidden-grid": { name: "Hidden Grid", icon: "target", category: "Strategy", description: "Battleship for two, or two against two on one fleet." },
+  "codenames-duet": { name: "Codenames: Duet", icon: "users", category: "Strategy", description: "Two players, one board, and a key only you can see." },
   "hot-takes": { name: "Hot Takes", icon: "flame", category: "Social", description: "Agree, disagree, and defend your wildest opinions." },
   "liars-bar": { name: "Liar's Bar", icon: "glass", category: "Strategy", description: "Play cards face-down, claim the rank, and catch the liar." },
   cheat: { name: "Cheat", icon: "mask", category: "Strategy", description: "Play cards face-down in rank order and risk being caught." },
@@ -93,6 +97,9 @@ const DATA: Record<
   "bad-artist": { name: "Bad Artist", icon: "image", category: "Draw", description: "Draw absurd scenes as badly as possible." },
   werewolf: { name: "Werewolf", icon: "moon", category: "Social", description: "Wolves hunt at night. The village votes by day." },
   resistance: { name: "Resistance", icon: "shield", category: "Social", description: "Complete missions while spies sabotage them." },
+  undercover: { name: "Undercover", icon: "search", category: "Social", description: "Everyone shares a word. One player has a similar one." },
+  "impostor-artist": { name: "Impostor Artist", icon: "image", category: "Draw", description: "Add one line each. One player never knew the word." },
+  "impostor-dance": { name: "Impostor Dance", icon: "sparkles", category: "Social", description: "Perform the move in the room while one player fakes it." },
 };
 
 function hash(id: string) {

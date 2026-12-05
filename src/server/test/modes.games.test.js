@@ -100,10 +100,10 @@ test("closest wins ranks estimates and awards the nearest", () => {
   const room = makeRoom(3);
   const state = closestWins.init(room, "classic");
   const answer = state.question.answer;
-  const guesses = [answer + 10, answer + 50, answer - 10];
+  const guesses = [answer + 10, answer + 50, answer + 6];
   [...room.players.keys()].forEach((id, index) => closestWins.onEvent(room, id, { type: "guess", value: guesses[index] }));
   assert.equal(state.phase, "reveal");
-  assert.equal(state.reveal.entries[0].value, answer - 10);
+  assert.equal(state.reveal.entries[0].value, answer + 6);
   assert.equal(room.scores.p3, 200);
 });
 

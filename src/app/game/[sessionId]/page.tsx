@@ -7,6 +7,10 @@ import AvoidTheAnswerGame, {
   type AvoidView,
 } from "@/components/game/AvoidTheAnswerGame";
 import BluffGame, { type BluffView } from "@/components/game/BluffGame";
+import LieDetectorGame from "@/components/game/LieDetectorGame";
+import GridDuelGame, { type GridDuelView } from "@/components/game/GridDuelGame";
+import HiddenGridGame, { type HiddenGridView } from "@/components/game/HiddenGridGame";
+import CodenamesDuetGame, { type CodenamesDuetView } from "@/components/game/CodenamesDuetGame";
 import CaptionThisGame, {
   type CaptionThisView,
 } from "@/components/game/CaptionThisGame";
@@ -46,6 +50,15 @@ import HotTakesGame, {
 import ImpostorGame, {
   type ImpostorView,
 } from "@/components/game/ImpostorGame";
+import ImpostorArtistGame, {
+  type ImpostorArtistView,
+} from "@/components/game/ImpostorArtistGame";
+import ImpostorDanceGame, {
+  type ImpostorDanceView,
+} from "@/components/game/ImpostorDanceGame";
+import UndercoverGame, {
+  type UndercoverView,
+} from "@/components/game/UndercoverGame";
 import Leaderboard from "@/components/game/Leaderboard";
 import { ScoreRail, type HudPlayer } from "@/components/game/GameHud";
 import ReportPlayer from "@/components/game/ReportPlayer";
@@ -409,10 +422,66 @@ export default function GamePage() {
         />
       )}
 
+      {activeView && room.gameId === "undercover" && (
+        <UndercoverGame
+          room={room}
+          view={room.game as unknown as UndercoverView}
+          send={send}
+        />
+      )}
+
+      {activeView && room.gameId === "impostor-artist" && (
+        <ImpostorArtistGame
+          room={room}
+          view={room.game as unknown as ImpostorArtistView}
+          send={send}
+        />
+      )}
+
+      {activeView && room.gameId === "impostor-dance" && (
+        <ImpostorDanceGame
+          room={room}
+          view={room.game as unknown as ImpostorDanceView}
+          send={send}
+        />
+      )}
+
       {activeView && room.gameId === "bluff" && (
         <BluffGame
           room={room}
           view={room.game as unknown as BluffView}
+          send={send}
+        />
+      )}
+
+      {activeView && room.gameId === "hidden-grid" && (
+        <HiddenGridGame
+          room={room}
+          view={room.game as unknown as HiddenGridView}
+          send={send}
+        />
+      )}
+
+      {activeView && room.gameId === "grid-duel" && (
+        <GridDuelGame
+          room={room}
+          view={room.game as unknown as GridDuelView}
+          send={send}
+        />
+      )}
+
+      {activeView && room.gameId === "lie-detector" && (
+        <LieDetectorGame
+          room={room}
+          view={room.game as unknown as BluffView}
+          send={send}
+        />
+      )}
+
+      {activeView && room.gameId === "codenames-duet" && (
+        <CodenamesDuetGame
+          room={room}
+          view={room.game as unknown as CodenamesDuetView}
           send={send}
         />
       )}
@@ -562,6 +631,9 @@ export default function GamePage() {
           "hive-mind",
           "odd-one-out",
           "bluff",
+          "lie-detector",
+          "grid-duel",
+          "hidden-grid",
           "hot-takes",
           "liars-bar",
           "cheat",
@@ -593,6 +665,7 @@ export default function GamePage() {
           "blur-guess",
           "codenames",
           "blind-sketch",
+          "codenames-duet",
           "duel-bracket",
           "chameleon",
           "spyfall",
@@ -616,6 +689,9 @@ export default function GamePage() {
           "bad-artist",
           "werewolf",
           "resistance",
+          "undercover",
+          "impostor-artist",
+          "impostor-dance",
         ].includes(room.gameId || "") && (
           <div className="party-card p-8 text-center">
             <Icon name="settings" className="mx-auto h-8 w-8" />

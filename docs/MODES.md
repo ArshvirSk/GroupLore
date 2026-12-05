@@ -260,6 +260,83 @@ Shared infrastructure first: a canvas component, stroke event format (`{ id, col
 
 ---
 
+### Tier 6 — 2-player first
+
+#### 🔍 Lie Detector (`lie-detector`)
+
+- **Players:** 2–8. **Modes:** Classic (5 rounds, 30 s write / 20 s vote / 9 s reveal), Quick (3 rounds, 18 s / 12 s / 7 s).
+- **Why two works:** the truth is always one of the options, and house lies keep the board at three or more choices even when the room is only a duo.
+- **Flow:** `write` → `vote` → `reveal`. Every connected player writes one lie per round; the phase ends early when everyone has submitted.
+- **House lies:** after collecting lies, if fewer than three options exist (both players knew the answer, duplicate lies, or a timeout), the server samples plausible answers from other prompts in `bluff.json`. House answers are votable, earn nobody points, and are labelled at the reveal.
+- **Scoring:** +2 for voting the real answer, +1 per vote your lie earns, +1 for writing the exact real answer.
+- **Secrecy:** option authors exist only in `reveal`; `viewFor` and `publicFor` send option ids and text only, so authorship never leaks early.
+- **Ends at:** fewer than two connected players.
+- **Bank:** `src/server/data/prompts/bluff.json`, shared with Bluff.
+
+#### ⭕ Grid Duel (`grid-duel`)
+
+- **Players:** exactly 2. **Modes:** Connect 4 (7×6, 30 s per turn, best of three), Ultimate (nine boards, 45 s per turn).
+- **Why two works:** it is a duel by definition; nothing is scaled down or padded.
+- **Flow:** `turn` → `reveal` (1.5 s, shows the move) → next `turn`, until a round ends, then the next round or results.
+- **Connect 4:** drop a disc into a column, first four in a row wins. Rounds alternate who moves first.
+- **Ultimate:** win a sub-board to claim it; the square you play decides which board your opponent must play in, with a free choice when that board is decided.
+- **Events:** `place { cell }` for Connect 4, `place { board, cell }` for Ultimate; illegal or off-turn moves throw `failure`.
+- **Timeouts:** a turn expiry auto-passes, never a random move. Three timeouts by one player forfeits the duel to the opponent.
+- **Ends at:** fewer than two connected players, three timeouts, or the match being decided.
+- **Bank:** none — the board is the content.
+
+#### 🚢 Hidden Grid (`hidden-grid`)
+
+- **Players:** 2 as a duel, or 4 as 2v2 on two teams (`teams: { count: 2, minPerTeam: 1 }`). **Modes:** Classic (10×10, fleet 5/4/3/3/2, 30 s per shot), Blitz (8×8, fleet 4/3/3/2, 20 s per shot).
+- **Flow:** `place` (60 s) → `battle` → results. A side's fleet is locked when any teammate sends a valid fleet; when both sides are ready the battle starts. An unready side is auto-placed at the deadline.
+- **Events:** `place { ships }` or `place { auto: true }`, then `fire { cell }`.
+- **Teams:** a side shares one fleet and one shot log. Shots alternate between teammates via a per-side pointer; only the acting teammate may fire.
+- **Hidden information:** `viewFor` sends your own ships and only the cells the enemy has fired at; the enemy grid contains only shots your side fired. `publicFor` sends counts, team names and recently fired cells — never a ship position, grid or fleet layout.
+- **Scoring:** the winning side scores 300 each; the losing side scores 50 per enemy ship it sank.
+- **Ends at:** a sunk fleet, or a side losing all of its players.
+- **Migration:** `supabase/migrations/supabase-migration-hidden-grid-game.sql`.
+
+#### 🤝 Codenames: Duet (`codenames-duet`)
+
+- **Players:** exactly 2, co-op. **Modes:** Standard (9 agents per key, 3 assassins each, 9 turns), Tight (the same board with 7 turns).
+- **Why two works:** one player gives the clue and the other guesses, and the roles swap every turn — nobody sits out.
+- **Flow:** `clue` → `guess` → `result` → role swap. The clue giver sends one word and a number as a hint; the guesser may keep guessing while correct, and a pass or an innocent word ends the turn.
+- **Two keys:** each player has their own nine agents with three shared, so the pair must find fifteen words. Only the current clue giver sees a key; the guesser sees the board alone, and `publicFor` and the TV carry no key at all. Reveals are read from the clue giver's key.
+- **Costs:** an innocent guess, a pass or a phase timeout spends one turn token; running the shared pool dry loses. Revealing an assassin on the clue giver's key loses immediately; an assassin that exists only on the guesser's own key is an innocent word this turn. Finding all fifteen agents wins.
+- **Scoring:** win → 300 each; loss → 40 per target found each.
+- **Ends at:** all fifteen agents found, an assassin on the clue giver's key, tokens reaching zero, or a player leaving.
+- **Bank:** `src/server/data/prompts/codenames.json`, shared with Codenames.
+
+### Tier 7 — Impostor variants
+
+These follow the impostorgames.com line-up without copying it.
+
+#### 🕵️ Undercover (`undercover`)
+
+- **Players:** 2–12. **Modes:** Classic (3 rounds, 30 s clue / 25 s discuss / 20 s vote / 20 s steal / 9 s reveal), Quick (2 rounds, 18/15/12/15/7).
+- **Flow:** `clue` → `discuss` → `vote` → `steal` (only if caught) → `reveal` → next round.
+- **Words:** each round picks a near-identical pair; the crew sees one word, the undercover sees the other. Both are private until the reveal.
+- **Steal:** when caught, the undercover gets one guess at the crew word. A correct guess still scores.
+- **Scoring:** caught → +1 to every connected crew member; correct steal → +2 to the undercover; never caught → +3 to the undercover.
+- **Bank:** `src/server/data/prompts/undercover.json`, 120 pairs.
+
+#### 🖌️ Impostor Artist (`impostor-artist`)
+
+- **Players:** 2–12. **Modes:** Classic (3 rounds, 20 s per line), Quick (2 rounds, 15 s).
+- **Flow:** `draw` → `vote` → `steal` (only if caught) → `reveal`.
+- **Turns:** the server rotates the turn order and allows exactly one continuous line per turn, two laps per round. Strokes are public and colour-coded per player, so authorship is deliberate.
+- **Hidden information:** the faker gets no word, only its category; `viewFor`/`publicFor` never carry the word until the reveal.
+- **Scoring:** caught → +1 to every connected artist; correct steal → +2 to the faker; never caught → +3 to the faker.
+- **Bank:** `src/server/data/prompts/impostorArtist.json`, 100 words with a category.
+
+#### 💃 Impostor Dance (`impostor-dance`)
+
+- **Players:** 2–12. **Modes:** Classic (3 rounds, 60 s perform / 20 s vote / 20 s steal / 9 s reveal), Quick (2 rounds, 40/15/15/7).
+- **Flow:** `perform` → `vote` → `steal` (only if caught) → `reveal`.
+- **Hidden information:** everyone but the impostor sees the dance move and how to do it. The impostor gets only the category and a vague hint, then has to perform it in the room along with everyone else.
+- **Scoring:** caught → +1 to every connected dancer; correct steal → +2 to the impostor; never caught → +3 to the impostor.
+- **Bank:** `src/server/data/prompts/danceMoves.json`, 60 moves.
+
 ## CONVENTIONS
 
 Observed from the current engine, modules, migrations, tests and client screens before implementation:
