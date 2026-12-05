@@ -2,6 +2,23 @@
 
 All phase work is recorded here with what was verified and what was deferred.
 
+## Guess the Impostor: prompt bank
+
+### Shipped
+
+- **Prompt bank** (`src/server/data/prompts/impostor.json`): 120 → 423 question prompts. Every entry now has a `difficulty` of 1–3, `rating: "all"` and a theme tag next to `deduction`; the old bank left 70 prompts untagged and tagged 50 with the generic `prompt`.
+- **Rewritten wording:** the food prompts that all opened "Name a food that…", the near-duplicate sticky pair, the repeated "Better …: which food?" lines and the "Name something that always…" run were rephrased into distinct openers, so the bank clears the repeated-stem and near-duplicate checks.
+- **Audit row:** `docs/content-audit.md` now lists 423 prompts with no missing text, missing tags, exact duplicates or near duplicates.
+
+### Verified
+
+- `validateBank` for `guess-impostor` at the 400 target: 0 errors, 0 warnings.
+- `node --env-file-if-exists=.env.local --test src/server/test/games.test.js src/server/test/impostorVariants.test.js src/server/test/gamesSmoke.test.js` — 16/16 pass.
+
+### Not verified / deferred
+
+- No round was played in the browser, so the new prompts were never seen on the clue screen or through a live room.
+
 ## Codenames: Duet (2-player first)
 
 ### Shipped

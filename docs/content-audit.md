@@ -23,7 +23,7 @@ Generated 2026-11-16 by `scripts/audit-banks.ts`.
 | fill-the-blank-prompts | fillTheBlank.json | 120 | 150 | 30 | 300 | 180 | 0 | 0 | 0 | 0 | untagged 120 | prompt, social 78; prompt, tech, social 12; prompt, work, social 7; prompt, food, social 6 |
 | five-second | fiveSecond.json | 130 | 150 | 20 | 600 | 470 | 0 | 0 | 0 | 0 | untagged 80; 2 33; 1 17 | quick 52; quick, everyday 50; quick, food 9; quick, travel 5 |
 | flag | not implemented | 0 | 150 | 150 | 250 | 250 | 0 | 0 | 0 | 0 | — | — |
-| guess-impostor | impostor.json | 120 | 150 | 30 | 400 | 280 | 0 | 0 | 0 | 0 | untagged 70; 2 33; 1 17 | prompt 50; deduction 33; deduction, food 9; deduction, film 6 |
+| guess-impostor | impostor.json | 423 | 150 | 0 | 400 | 0 | 0 | 0 | 0 | 0 | 2 270; 1 111; 3 42 | deduction, film 39; deduction, food 37; deduction, social 37; deduction, home 36 |
 | higher-or-lower | higherLower.json | 80 | 150 | 70 | 300 | 220 | 0 | 0 | 0 | 0 | 2 33; untagged 30; 1 17 | rating, social 51; rating 24; rating, food 1; rating, travel 1 |
 | hive-mind | hive.json | 150 | 150 | 0 | 400 | 250 | 0 | 0 | 0 | 0 | untagged 150 | social 82; social, travel 19; social, food 13; social, film 5 |
 | hot-takes | hotTakes.json | 130 | 150 | 20 | 500 | 370 | 0 | 0 | 0 | 0 | untagged 80; 2 33; 1 17 | opinion 80; opinion, food 15; opinion, social 8; opinion, tech 6 |
