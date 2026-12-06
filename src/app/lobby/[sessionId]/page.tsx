@@ -31,6 +31,8 @@ type CatalogGame = {
   nsfw?: boolean;
   minPlayers: number;
   maxPlayers: number;
+  recommendedPlayers?: number | null;
+  playerNote?: string | null;
   available?: boolean;
   unavailableReason?: string;
   modes: CatalogMode[];
@@ -369,6 +371,12 @@ export default function LobbyPage() {
       ) : null}
 
       {error ? <p role="alert" className="mt-4 rounded-[12px] bg-danger/10 px-4 py-3 text-sm font-semibold text-danger">{error}</p> : null}
+
+      {selectedGame?.recommendedPlayers && connected < selectedGame.recommendedPlayers ? (
+        <p role="status" className="mt-4 rounded-[12px] bg-warning/10 px-4 py-3 text-sm font-medium text-warning">
+          Needs {selectedGame.recommendedPlayers}+ players — {selectedGame.playerNote || `${selectedGame.name} is not a fair game below ${selectedGame.recommendedPlayers}.`}
+        </p>
+      ) : null}
 
       {selectedGame && selectedMeta && selectedMode ? (
         <div ref={setupRef} className="mt-5 scroll-mt-24">

@@ -18,6 +18,8 @@ type GameModule = {
   accent?: string;
   minPlayers: number;
   maxPlayers: number;
+  recommendedPlayers?: number;
+  playerNote?: string;
   modes: Record<string, { label?: string; description?: string }>;
 };
 
@@ -35,6 +37,8 @@ export async function GET(request: NextRequest) {
         accent: game.accent || "grape",
         minPlayers: game.minPlayers,
         maxPlayers: game.maxPlayers,
+        recommendedPlayers: game.recommendedPlayers || null,
+        playerNote: game.playerNote || null,
         modes: Object.entries(game.modes).map(([id, config]) => ({
           id,
           label: config.label || id,

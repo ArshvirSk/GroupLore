@@ -160,7 +160,7 @@ const madLibs = {
   emoji: "📝",
   accent: "honey",
   tag: "Story builder",
-  minPlayers: 2,
+  minPlayers: 3,
   maxPlayers: 9,
   modes: MODES,
 

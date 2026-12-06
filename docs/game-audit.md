@@ -6,11 +6,11 @@ Snapshot taken 2026-12-06 from `main` at `922df38`. Numbers come straight from t
 
 - **68 player-facing games** (69 modules; `engine-stub` is internal and hidden).
 - **53 games have a prompt bank mapped; 15 do not.** Fourteen are procedural (cards, dice, boards, reflex) and one, **Liars Bar, has a bank its module never loads**, so only 52 actually read authored prompts.
-- **Every game declares a 2-player floor.** That is honest for 56 of them and wrong for 12 (see [Player-count integrity](#player-count-integrity)).
+- **Player floors are honest as of 2026-12-06.** Each game's `minPlayers` now matches the count it actually enforces; the three games that are unfair at two players declare 2 but carry a 3+ warning (see [Player-count integrity](#player-count-integrity)).
 - **4 games support teams** (Codenames, Password, Blind Sketch, Hidden Grid). Codenames: Duet is a two-player co-op, not a team game. The other 63 are free-for-all or hidden-role.
 - **54 of 68 cap out at 12 players**; 7 cap at 8, 2 at 10, 1 at 9, and 4 are small-table only (2-6).
 - **46 prompt sources, 27,737 items, 412 validator errors.** Only **21% of items carry a difficulty tag** (5,925 of 27,737), and **26 of 46 banks carry none at all**.
-- **Zero games offer a solo mode.** 12 games need 3-5 players in practice even though the lobby lets them start at 2.
+- **Zero games offer a solo mode.** Nine games now require 3-5 players to start instead of letting the lobby start them at 2.
 - **`docs/content-audit.md` is stale**: it was generated 2026-11-16 and reports roughly half the current item counts (for example Most Likely To 100 → 600 now).
 
 ## How this was measured
@@ -41,7 +41,7 @@ Snapshot taken 2026-12-06 from `main` at `922df38`. Numbers come straight from t
 | 13 | **Wavelength** | 2-12 | — | Classic · Quick | Medium | 10-20 min | wavelength.json | 500 | 4 | 125 | 5% | No catalogue tag; only 5% of spectra carry difficulty. |
 | 14 | **Category Rush** | 2-12 | — | Classic · Speed | Light | 5-10 min | categoryRush.json | 500 | 5 | 100 | 10% | No catalogue tag; worst validator offender after bluff (16 errors, 57x one stem). |
 | 15 | **Hive Mind** | 2-12 | — | Classic · Speed | Light | 5-10 min | hive.json | 500 | 5 | 100 | 0% | No catalogue tag; 3 stem errors; zero difficulty tags. |
-| 16 | **Odd One Out** | 2-12 | — | Classic · Blind | Medium | 10-20 min | hive.json | 500 | 3 | 166 | 0% | No catalogue tag; shares hive.json with Hive Mind, so its prompts are not tailored; needs 3+ players but declares 2. |
+| 16 | **Odd One Out** | 3-12 | — | Classic · Blind | Medium | 10-20 min | hive.json | 500 | 3 | 166 | 0% | No catalogue tag; shares hive.json with Hive Mind, so its prompts are not tailored; three players minimum. |
 | 17 | **Bluff** | 2-12 | — | Classic · Quick | Medium | 10-20 min | bluff.json | 500 | 5 | 100 | 10% | No catalogue tag; 13 near-duplicates and 2 repeated stems; difficulty on 10%. |
 | 18 | **Lie Detector** | 2-8 | — | Classic · Quick | Medium | 10-20 min | bluff.json | 500 | 5 | 100 | 10% | Shares bluff.json; no dedicated bank and only 10% difficulty tags. |
 | 19 | **Grid Duel** | 2-2 | — | Connect 4 · Ultimate | Medium | 5-10 min | none (procedural) | — | — | — | n/a | No prompt bank; locked to exactly two players. |
@@ -51,7 +51,7 @@ Snapshot taken 2026-12-06 from `main` at `922df38`. Numbers come straight from t
 | 23 | **Roast Battle** | 2-12 | — | Classic · Quick | Light | 10-20 min | roastBattle.json | 600 | 3 | 200 | 0% | Zero difficulty tags; comedy quality depends entirely on the players. |
 | 24 | **Acronym Wars** | 2-12 | — | Classic · Speed | Light | 5-10 min | acronymWars.json | 500 | 5 | 100 | 18% | 7 validator errors; 'a ridiculous acronym for' repeats 94x; 18% difficulty. |
 | 25 | **Pitch Perfect** | 2-12 | — | Classic · Quick | Light | 10-20 min | pitchPerfect.json | 500 | 4 | 125 | 10% | No catalogue tag; 10% difficulty tags; 4 products per session. |
-| 26 | **Mad Libs Chaos** | 2-9 | — | Classic | Light | 10-20 min | madLibs.json | 249 | 3 | 83 | 0% | 249 stories, but missing from bankStatus so the catalogue cannot gate it; single mode; needs 3+ players. |
+| 26 | **Mad Libs Chaos** | 3-9 | — | Classic | Light | 10-20 min | madLibs.json | 249 | 3 | 83 | 0% | 249 stories, but missing from bankStatus so the catalogue cannot gate it; single mode; three players minimum. |
 | 27 | **Two Truths, One Lie** | 2-12 | — | Classic · Rapid | Light | 10-20 min | twoTruths.json | 500 | 5 | 100 | 12% | Prompts are only seeds ('a skill nobody would guess'); 12% difficulty; modes differ mostly in timers. |
 | 28 | **Fact or Fiction** | 2-12 | — | Classic · Sudden Death | Light | 10-20 min | factOrFiction.json | 1,500 | 10 | 150 | 0% | 1,500 facts but zero difficulty tags; 10-round default and 30-round sudden death. |
 | 29 | **Fill the Blank** | 2-12 | — | Classic · Quick | Light | 20-40 min | fillTheBlank.json › prompts | 500 | 20 | 25 | 0% | 500 prompts + 1,500 answers, but zero difficulty tags; 20 rounds burns 20 prompts per game. |
@@ -61,23 +61,23 @@ Snapshot taken 2026-12-06 from `main` at `922df38`. Numbers come straight from t
 | 33 | **Pattern Memory** | 2-12 | — | Classic · Relay | Light | 5-10 min | none (procedural) | — | — | — | n/a | No content bank; difficulty is level scaling only, with no selectable tier. |
 | 34 | **Reaction Duel** | 2-12 | — | Classic · Sudden | Light | 5-10 min | none (procedural) | — | — | — | n/a | No content; both modes differ only in round count and wait window. |
 | 35 | **Story Chain** | 2-12 | — | Classic · Short | Light | 10-20 min | storyChain.json | 500 | 1 | 500 | 10% | One starter per game; 10% difficulty; no length or tone modes. |
-| 36 | **Password** | 2-12 | Yes | Classic · Speed | Medium | 10-20 min | password.json | 1,000 | 10 | 100 | 100% | Best-tagged bank (1,000 words, 100% difficulty); 2 teams required and needs 4+ players. |
+| 36 | **Password** | 4-12 | Yes | Classic · Speed | Medium | 10-20 min | password.json | 1,000 | 10 | 100 | 100% | Best-tagged bank (1,000 words, 100% difficulty); two teams of 2+ required. |
 | 37 | **Boggle Rush** | 2-12 | — | Classic · Big | Medium | 10-20 min | none (procedural) | — | — | — | n/a | No bank; grids generated from a 610-word dictionary; no difficulty selection. |
 | 38 | **Buzzer Trivia** | 2-12 | — | Classic · Lightning | Medium | 10-20 min | buzzerTrivia.json | 2,500 | 10 | 250 | 100% | 2,500 items, 3 missing a rating; deepest trivia bank, 10 rounds by default. |
 | 39 | **Liar's Dice** | 2-8 | — | Classic · Fast | Heavy | 10-20 min | none (procedural) | — | — | — | n/a | No bank; procedural dice and bids. |
 | 40 | **Blur Guess** | 2-12 | — | Classic · Hard · Daily | Light | 10-20 min | blur/manifest.json | 150 | 8 | 18 | 0% | 150 images with no difficulty, tags or rating; 18 sessions at 8/round. |
 | 41 | **Codenames** | 2-12 | Yes | Classic · Speed | Heavy | 20-40 min | codenames.json | 1,200 | 25 | 48 | 0% | 1,200 words but zero difficulty tags; 25 words per board; 2 teams only. |
 | 42 | **Blind Sketch** | 2-12 | Yes | Classic · Custom Word · Hard | Medium | 20-40 min | blindSketch.json | 1,500 | 6 | 250 | 100% | 1,500 words, fully difficulty-tagged; 2-team structure only, no free-for-all variant. |
-| 43 | **Duel Bracket** | 2-8 | — | Classic · Round Robin | Medium | 20-40 min | none (procedural) | — | — | — | n/a | No prompt bank; reuses duel mini-games; needs 4+ players but declares 2. |
-| 44 | **Chameleon** | 2-12 | — | Classic · Quick | Medium | 10-20 min | modesContent.json › chameleon | 500 | 3 | 166 | 0% | 500 topics with no difficulty, tags or rating; needs 4+ players but declares 2. |
-| 45 | **Spyfall** | 2-12 | — | Classic · Blitz | Medium | 20-40 min | modesContent.json › spyfall | 500 | 3 | 166 | 0% | 500 locations with no metadata; 3-minute rounds; needs 4+ players but declares 2. |
+| 43 | **Duel Bracket** | 4-8 | — | Classic · Round Robin | Medium | 20-40 min | none (procedural) | — | — | — | n/a | No prompt bank; reuses duel mini-games; four players minimum. |
+| 44 | **Chameleon** | 4-12 | — | Classic · Quick | Medium | 10-20 min | modesContent.json › chameleon | 500 | 3 | 166 | 0% | 500 topics with no difficulty, tags or rating; four players minimum. |
+| 45 | **Spyfall** | 4-12 | — | Classic · Blitz | Medium | 20-40 min | modesContent.json › spyfall | 500 | 3 | 166 | 0% | 500 locations with no metadata; 3-minute rounds; four players minimum. |
 | 46 | **Closest Wins** | 2-12 | — | Classic · Bet | Light | 10-20 min | modesContent.json › closestWins | 500 | 8 | 62 | 0% | 500 numeric questions with no metadata; 8 rounds per game. |
 | 47 | **Timeline** | 2-12 | — | Classic · Micro | Light | 10-20 min | modesContent.json › timeline | 500 | 6 | 83 | 0% | 500 sets with no metadata; 6 rounds per game. |
 | 48 | **Rank It** | 2-12 | — | Classic · Speed | Light | 10-20 min | modesContent.json › rankIt | 500 | 6 | 83 | 0% | 500 sets, one duplicate; no metadata; 6 rounds. |
 | 49 | **Speed Trivia** | 2-12 | — | Classic · Marathon | Light | 10-20 min | buzzerTrivia.json | 2,500 | 12 | 208 | 100% | Shares the 2,500-item buzzer bank; 12-25 rounds makes it the fastest content drain. |
 | 50 | **Flag Rush** | 2-12 | — | Classic · Sprint | Light | 5-10 min | modesContent.json › flag | 500 | 15 | 33 | 0% | 500 flags with no difficulty, tags or rating; 15-20 rounds. |
 | 51 | **Emoji Decode** | 2-12 | — | Classic · Speed | Light | 10-20 min | modesContent.json › emoji | 600 | 12 | 50 | 0% | 600 puzzles with no difficulty, tags or rating; 12 rounds. |
-| 52 | **Just One** | 2-12 | — | Classic · Quick | Medium | 10-20 min | modesContent.json › justOne | 800 | 13 | 61 | 0% | 800 words with no metadata; needs 3+ players but declares 2. |
+| 52 | **Just One** | 3-12 | — | Classic · Quick | Medium | 10-20 min | modesContent.json › justOne | 800 | 13 | 61 | 0% | 800 words with no metadata; three players minimum. |
 | 53 | **Split or Steal** | 2-12 | — | Classic · Sudden Death | Light | 5-10 min | none (procedural) | — | — | — | n/a | No content; three negotiation rounds; no team or tournament mode. |
 | 54 | **Auction Bluff** | 2-12 | — | Classic · Short | Medium | 10-20 min | modesContent.json › auction | 500 | 8 | 62 | 0% | 500 lots with no difficulty/tags/rating; 8 rounds. |
 | 55 | **Bomb Party** | 2-12 | — | Classic · Quick | Light | 5-10 min | boggleWords.json | 610 | — | — | 0% | Uses boggleWords (610) only as a dictionary; no prompt depth or metadata. |
@@ -89,11 +89,11 @@ Snapshot taken 2026-12-06 from `main` at `922df38`. Numbers come straight from t
 | 61 | **Draw & Guess** | 2-12 | — | Classic · Quick | Medium | 20-40 min | blindSketch.json | 1,500 | 3 | 500 | 100% | Shares 1,500-word blind-sketch bank; fully difficulty-tagged. |
 | 62 | **Draw Telephone** | 2-10 | — | Classic · Quick | Medium | 20-40 min | blindSketch.json | 1,500 | 3 | 500 | 100% | Shares the blind-sketch bank; capped at 10 players and has no team scoring. |
 | 63 | **Bad Artist** | 2-12 | — | Classic · Quick | Light | 20-40 min | badArtist.json | 500 | 3 | 166 | 0% | 500 scenes with no difficulty, tags or rating. |
-| 64 | **Werewolf** | 2-12 | — | Classic · Quick | Heavy | 20-40 min | none (procedural) | — | — | — | n/a | No bank; declares 2 players but the role split ends instantly below 5; no narrator/role-card content. |
-| 65 | **Resistance** | 2-10 | — | Classic · Quick | Heavy | 20-40 min | none (procedural) | — | — | — | n/a | No bank; declares 2 players but enforces 5+; no mission or role variants. |
-| 66 | **Undercover** | 2-12 | — | Classic · Quick | Medium | 10-20 min | undercover.json | 120 | 3 | 40 | 0% | Only 120 word pairs (~40 sessions) and zero difficulty tags; needs 3+ but declares 2. |
-| 67 | **Impostor Artist** | 2-12 | — | Classic · Quick | Medium | 10-20 min | impostorArtist.json | 100 | 3 | 33 | 100% | 100 words (~33 sessions), fully difficulty-tagged; needs 3+ but declares 2. |
-| 68 | **Impostor Dance** | 2-12 | — | Classic · Quick | Medium | 10-20 min | danceMoves.json | 60 | 3 | 20 | 0% | Only 60 moves (~20 sessions) and zero difficulty tags; needs 3+ but declares 2. |
+| 64 | **Werewolf** | 5-12 | — | Classic · Quick | Heavy | 20-40 min | none (procedural) | — | — | — | n/a | No bank; five players minimum (the role split ended the game instantly below that); no narrator/role-card content. |
+| 65 | **Resistance** | 5-10 | — | Classic · Quick | Heavy | 20-40 min | none (procedural) | — | — | — | n/a | No bank; five players minimum; no mission or role variants. |
+| 66 | **Undercover** | 2-12 | — | Classic · Quick | Medium | 10-20 min | undercover.json | 120 | 3 | 40 | 0% | Only 120 word pairs (~40 sessions) and zero difficulty tags; lobby warns below 3 players. |
+| 67 | **Impostor Artist** | 2-12 | — | Classic · Quick | Medium | 10-20 min | impostorArtist.json | 100 | 3 | 33 | 100% | 100 words (~33 sessions), fully difficulty-tagged; lobby warns below 3 players. |
+| 68 | **Impostor Dance** | 2-12 | — | Classic · Quick | Medium | 10-20 min | danceMoves.json | 60 | 3 | 20 | 0% | Only 60 moves (~20 sessions) and zero difficulty tags; lobby warns below 3 players. |
 
 ## Findings
 
@@ -119,22 +119,20 @@ Snapshot taken 2026-12-06 from `main` at `922df38`. Numbers come straight from t
 
 ### 3. Player-count integrity
 
-Nine games hard-block below 3-5 players and three more (Undercover, Impostor Artist, Impostor Dance) deadlock in voting at 2 because neither player can vote for themselves. All twelve declare a 2-player floor:
+Nine games hard-blocked below 3-5 players and three more (Undercover, Impostor Artist, Impostor Dance) are fair only from 3 players because one player is always the odd one out. All twelve declared a 2-player floor. The nine hard-blocked games now declare their real floor, so the lobby refuses them below it; the three odd-one-out games keep a 2-player floor and show a "needs 3+" warning in the lobby.
 
-| Game | Declared | Enforced / practical minimum | What happens at 2 |
+| Game | Declared (fixed) | Enforced / practical minimum | What happened at 2 |
 | --- | :---: | :---: | --- |
-| Werewolf | 2 | 5 | Role split is 1 wolf + 1 seer, so the win check fires immediately |
-| Resistance | 2 | 5 | `activePlayers < 5` ends the game |
-| Spyfall | 2 | 4 | `activePlayers < 4` ends the game |
-| Chameleon | 2 | 4 | `activePlayers < 4` ends the game |
-| Password | 2 | 4 | Needs two teams with 2+ each |
-| Duel Bracket | 2 | 4 | `activePlayers < 4` ends the game |
-| Just One | 2 | 3 | `activePlayers < 3` ends the game |
-| Odd One Out | 2 | 3 | `activePlayers < 3` ends the game |
-| Mad Libs Chaos | 2 | 3 | `activePlayers < 3` ends the game |
-| Undercover / Impostor Artist / Impostor Dance | 2 | 3 | Playable at 2 but one player is always the odd one out |
-
-The lobby should either raise `minPlayers` for these modules or show a "needs 4+" warning before start.
+| Werewolf | 5 | 5 | Role split was 1 wolf + 1 seer, so the win check fired immediately |
+| Resistance | 5 | 5 | `activePlayers < 5` ended the game |
+| Spyfall | 4 | 4 | `activePlayers < 4` ended the game |
+| Chameleon | 4 | 4 | `activePlayers < 4` ended the game |
+| Password | 4 | 4 | Needs two teams with 2+ each |
+| Duel Bracket | 4 | 4 | `activePlayers < 4` ended the game |
+| Just One | 3 | 3 | `activePlayers < 3` ended the game |
+| Odd One Out | 3 | 3 | `activePlayers < 3` ended the game |
+| Mad Libs Chaos | 3 | 3 | `activePlayers < 3` ended the game |
+| Undercover / Impostor Artist / Impostor Dance | 2 + 3+ warning | 3 | Playable at 2 but one player is always the odd one out |
 
 ### 4. Metadata and catalogue gaps
 
@@ -159,7 +157,7 @@ Most banks are tagged `family`. Only Most Likely To, Hot Takes, Roast Battle and
 
 ## Prioritised recommendations
 
-1. **Fix the player floors first.** Raise `minPlayers` for Werewolf, Resistance, Spyfall, Chameleon, Password, Duel Bracket, Just One, Odd One Out and Mad Libs, and add a "needs 3+" warning for Undercover, Impostor Artist and Impostor Dance. This is a one-line-per-game fix that removes the worst first-impression failure.
+1. ~~**Fix the player floors first.**~~ **Done 2026-12-06.** `minPlayers` is raised for Werewolf (5), Resistance (5), Spyfall (4), Chameleon (4), Password (4), Duel Bracket (4), Just One (3), Odd One Out (3) and Mad Libs (3); Undercover, Impostor Artist and Impostor Dance keep a 2-player floor and carry a `recommendedPlayers: 3` lobby warning.
 2. **Repair the bank plumbing.** Remove or wire up `liarsBar.json`, add `mad-libs` to `bankStatus`, and teach both audit scripts about `modesContent.json`. Until then every content number for nine games is wrong.
 3. **Deduplicate before expanding.** Run the validator as a gate in CI and clear the 412 errors, starting with Bluff, Category Rush, Most Likely To and Acronym Wars, where a handful of stems dominate hundreds of items.
 4. **Backfill difficulty tags on the 26 untagged banks.** The field already exists; a three-tier pass unlocks lobby difficulty selection, better daily puzzles and honest "easy/hard" modes.

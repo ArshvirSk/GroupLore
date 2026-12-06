@@ -70,7 +70,7 @@ const chameleon = {
   emoji: "🦎",
   accent: "teal",
   tag: "Social",
-  minPlayers: 2,
+  minPlayers: 4,
   maxPlayers: 12,
   modes: MODES,
 

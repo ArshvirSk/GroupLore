@@ -140,6 +140,8 @@ const impostorDance = {
   tag: "Social",
   minPlayers: 2,
   maxPlayers: 12,
+  recommendedPlayers: 3,
+  playerNote: "Best with 3 or more: with two players one of you is always the impostor.",
   modes: MODES,
 
   init(room, mode) {

@@ -189,7 +189,7 @@ const password = {
   accent: "blue",
   tag: "Social",
   teams: { count: 2, minPerTeam: 1 },
-  minPlayers: 2,
+  minPlayers: 4,
   maxPlayers: 12,
   modes: MODES,
 

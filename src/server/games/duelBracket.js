@@ -146,7 +146,7 @@ const duelBracket = {
   emoji: "🥊",
   accent: "coral",
   tag: "Strategy",
-  minPlayers: 2,
+  minPlayers: 4,
   maxPlayers: 8,
   modes: MODES,
 

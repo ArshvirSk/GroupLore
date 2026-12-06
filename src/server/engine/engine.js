@@ -1487,6 +1487,8 @@ export class GameEngine {
         nsfw: content.nsfw,
         minPlayers: game.minPlayers,
         maxPlayers: game.maxPlayers,
+        recommendedPlayers: game.recommendedPlayers || null,
+        playerNote: game.playerNote || null,
         teams: game.teams || null,
         modes: Object.entries(game.modes).map(([id, config]) => ({
           id,

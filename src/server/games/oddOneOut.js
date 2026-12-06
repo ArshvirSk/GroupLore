@@ -158,7 +158,7 @@ const oddOneOut = {
   description: "Everyone gets a prompt, but one player gets a different one. Blend in.",
   emoji: "🎭",
   accent: "teal",
-  minPlayers: 2,
+  minPlayers: 3,
   maxPlayers: 12,
   modes: MODES,
 
